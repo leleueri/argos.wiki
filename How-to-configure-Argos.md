@@ -1,4 +1,4 @@
-# Local Mode
+# General Configuration
 
 ## Configuration
 
@@ -283,3 +283,11 @@ smtp-host | `String` | hostname of the SMTP service
 smtp-port | `String` | port of the SMTP service
 from | `String` | The email address specified into the from header
 recipients | `List[String]` | list of recipients that will receive the notification
+
+# Local Mode
+
+// TODO
+
+# Remote Mode
+
+// TODO
