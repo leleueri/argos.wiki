@@ -8,31 +8,31 @@ There are 5 main actor types in Argos:
 * The Notifiers
 
 
-# MetricsProvider
+## MetricsProvider
 
-This actor use a JMXClient to request the Cassandra node when a Sentinel asks a metric information.
+This actor use a JMXClient to request the Cassandra node when a Sentinel asks a metric.
 
-# Sentinels
+## Sentinels
 
 A sentinel is an actor in charge of a specific Cassandra metric (Number of dropped message for a stage, duration of GC...), if this metrics doesn't match the requirements defined in the configuration file, a message is send to the Notifiers.
 
 There are two kind of Sentinels:
-* The predifined ones, that are in charge of the main metrics to survey. The metrics managed by the sentinel can't be changed.
+* The predifined ones, that are in charge of the main metrics to survey. The name of the metric managed by the sentinel can't be changed.
 * The custom ones, that are a fully configurable sentinel (name, metrics to monitor...)
 
-# SentinelsOrchestrator
+## SentinelsOrchestrator
 
 This actor initializes each sentinel and trigger the frequency of the sentinels controls.
 
-# AgentOrchestrator
+## AgentOrchestrator
 
 This actor is the endpoint for each AgentGateway and provides a REST API. It receive the status of each Cassandra node in order to provide through the REST Endpoint a vue of each node state (Online or not and the load of the host).This REST Endpoint also provide a way to send a command to each Cassandra node in a single REST request (like a snapshot)
 
-# AgentGateway
+## AgentGateway
 
-This actor is the client of the AgentOrchestrator. It send the Cassandra node status periodically and can receive command.
+This actor is the client of the AgentOrchestrator. It send the Cassandra node status periodically and can receive commands.
 
-# Notifiers
+## Notifiers
 
 The actors listen message sent by the Sentinels and handle them to inform the user that something go wrong with the cassandra node.
 
