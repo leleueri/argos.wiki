@@ -353,9 +353,277 @@ orchestrator-port | `Integer` | The tcp port on which the orchestrator process i
             http-port = 8080
         }
         gateway {
-            enable = false
+            enable = true
             http-hostname = "a.b.c.d"
             http-port = 9000
         }
     }
 
+# Example
+
+<pre>
+<code>
+
+akka {
+  loglevel = "INFO"
+    actor {
+      provider = remote
+    }
+    remote {
+      log-remote-lifecycle-events = off
+      netty.tcp {
+        hostname = "a.b.c.d"
+        port = 9000
+      }
+   }
+}
+
+argos {
+  scheduler-interval = 5 seconds
+  cassandra-version = "2.1"
+
+  metrics {
+    jmx-host = "127.0.0.1"
+    jmx-port = 7100
+  }
+
+  orchestrator {
+      enable = true
+      http-hostname = "a.b.c.d"
+      http-port = 8080
+  }
+  
+  gateway {
+    enable = true
+    http-hostname = "a.b.c.d"
+    http-port = 9000
+  }
+  
+  sentinel {
+    load-avg {
+      enabled= true
+      threshold= 20.0
+      level= "CRITIC"
+      label= "Load Average"
+    }
+    consitency-level {
+      enabled= true
+	  period = 5 minutes 
+      level= "CRITIC"
+      label= "Consitency Level"
+      keyspaces= [
+        {
+          name= "excelsior"
+          cl= "quorum"
+        },
+        {
+          name= "excelsior"
+          cl= "local_one"
+        },
+        {
+          name= "excelsior"
+          cl= "all"
+        }
+      ]
+    }
+    consistency-repaired-blocking {
+      enabled= true
+      level= "WARNING"
+      label= "Blocking Read repairs"
+    }
+    consistency-repaired-background {
+      enabled= true
+      level= "WARNING"
+      label= "Background Read repairs"
+    }
+    connection-timeouts {
+      enabled= true
+      level= "WARNING"
+      label= "Connection Timeouts"
+    }
+    dropped-counter {
+      enabled= true
+      level= "WARNING"
+      label= "Dropped Counter Mutation"
+    }
+    dropped-mutation {
+      enabled= true
+      level= "WARNING"
+      label= "Dropped Mutation"
+    }
+    dropped-read {
+      enabled= true
+      level= "WARNING"
+      label= "Dropped Read"
+    }
+    dropped-read-repair {
+      enabled= true
+      level= "WARNING"
+      label= "Dropped ReadRepair"
+    }
+    dropped-range-slice {
+      enabled= true
+      level= "WARNING"
+      label= "Dropped Range Slice"
+    }
+    dropped-request-response {
+      enabled= true
+      level= "WARNING"
+      label= "Dropped Request Response"
+    }
+    dropped-page-range {
+      enabled= true
+      level= "WARNING"
+      label= "Dropped Request Response"
+    }
+    storage-space {
+      enabled= true
+      level= "CRITIC"
+      label= "Few Disk Space"
+      threshold= 50
+      commitlog-threshold= 5
+    }
+    storage-exception {
+      enabled= true
+      level= "CRITIC"
+      label= "Cassandra Storage Exception"
+    }
+    storage-hints {
+      enabled= true
+      level= "CRITIC"
+      label= "Network partition"
+    }
+    gc-inspector{
+      enabled= true
+      level= "WARNING"
+      label= "GC too long"
+      threshold= 200
+    }
+    blocked-stage-counter {
+      enabled= true
+      level= "WARNING"
+      label= "Stage counter mutation"
+    }
+    blocked-stage-gossip {
+      enabled= true
+      level= "WARNING"
+      label= "Stage gossip"
+    }
+    blocked-stage-internal {
+      enabled= true
+      level= "WARNING"
+      label= "Stage Internal Response"
+    }
+    blocked-stage-memtable {
+      enabled= true
+      level= "WARNING"
+      label= "Stage Memtable Write Flusher"
+    }
+    blocked-stage-mutation {
+      enabled= true
+      level= "WARNING"
+      label= "Stage Mutation"
+    }
+    blocked-stage-read {
+      enabled= true
+      level= "WARNING"
+      label= "Stage Read"
+    }
+    blocked-stage-read-repair {
+      enabled= true
+      level= "WARNING"
+      label= "Stage ReadRepair"
+    }
+    blocked-stage-request-response {
+      enabled= true
+      level= "WARNING"
+      label= "Stage Request Response"
+    }
+    blocked-stage-compaction {
+      enabled= true
+      level= "WARNING"
+      label= "Stage Compaction Executor"
+    }
+    notification-jmx {
+      enabled= true
+      level= "INFO"
+      label= "Progress Event"
+    }
+    pending-stage-counter {
+      enabled= true
+      level= "INFO"
+      label= "Stage counter mutation - pending"
+      threshold= 25
+      window-size= 10
+    }
+    pending-stage-gossip {
+      enabled= true
+      level= "INFO"
+      label= "Stage gossip - pending"
+      threshold= 25
+      window-size= 10
+    }
+    pending-stage-internal {
+      enabled= true
+      level= "INFO"
+      label= "Stage Internal Response - pending"
+      threshold= 25
+      window-size= 10
+    }
+    pending-stage-memtable {
+      enabled= true
+      level= "INFO"
+      label= "Stage Memtable Write Flusher - pending"
+      threshold= 25
+      window-size= 10
+    }
+    pending-stage-mutation {
+      enabled= true
+      level= "INFO"
+      label= "Stage Mutation - pending"
+      threshold= 25
+      window-size= 10
+    }
+    pending-stage-read {
+      enabled= true
+      level= "INFO"
+      label= "Stage Read - pending"
+      threshold= 25
+      window-size= 10
+    }
+    pending-stage-read-repair {
+      enabled= true
+      level= "INFO"
+      label= "Stage ReadRepair - pending"
+      threshold= 25
+      window-size= 10
+    }
+    pending-stage-request-response {
+      enabled= true
+      level= "INFO"
+      label= "Stage Request Response - pending"
+      threshold= 25
+      window-size= 10
+    }
+    pending-stage-compaction {
+      enabled= true
+      level= "INFO"
+      label= "Stage Compaction Executor - pending"
+      threshold= 25
+      window-size= 10
+    }
+  }
+  notifiers {
+    mail {
+      providerClass = "io.argos.agent.notifiers.MailNotifierProvider"
+      smtp-host= "127.0.0.1"
+      smtp-port= "25"
+      from= "cassandra-agent@no-reply"
+      recipients = ["eric.leleu@somewhere.net", "eric.leleu@somewhereelse.net"]
+      //white-list= ["consitency-level", "notification-jmx"]
+      //black-list= ["consitency-level", "notification-jmx"]
+    }
+  }
+}
+</code>
+</pre>
