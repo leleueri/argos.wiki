@@ -286,8 +286,76 @@ recipients | `List[String]` | list of recipients that will receive the notificat
 
 # Local Mode
 
-// TODO
+To configure your Argos instance in a local mode, you have to configure the Akka system with the 
+**local** provider.
+
+    akka {
+        actor {
+            provider = local
+        }
+    }
+
+
+The _orchestrator_ and the _gateway_ must be switched off.
+
+    argos {
+        orchestrator {
+            enable = false
+        }
+        gateway {
+            enable = false
+        }
+    }
 
 # Remote Mode
 
-// TODO
+
+To configure your Argos instance in a local mode, you have to configure the Akka system with the 
+**remote** provider specifying on which hostname and tcp port the process will bind and listen.
+
+    akka {
+        actor {
+            provider = remote
+        }
+        remote {
+            log-remote-lifecycle-events = off
+            netty.tcp {
+                hostname = "a.b.c.d"
+                port = 9000
+            }
+        }
+    }
+
+
+The _orchestrator_ and the _gateway_ must be switched on.
+
+The _orchestrator_ exposes two configuration attributes in order to specify the HTTP endpoint configuration :
+
+Parameter | Type | Description 
+--- | --- | ---
+enabled | `Boolean` | Specify if the orchestrator is activated
+http-hostname | `String` | the hostname/IP address on which the HTTP Endpoint will be bounded
+http-port | `Integer` | The HTTP port on which the process will listen
+
+
+The _gateway_ exposes two configuration attributes in order to specify the orchestrator contact point configuration :
+
+Parameter | Type | Description 
+--- | --- | ---
+enabled | `Boolean` | Specify if the gateway is activated
+orchestrator-hostname | `String` | the hostname/IP address of the orchestrator (orchestrator should be unique so this may be a remote IP - the one defined in the akka remote section)
+orchestrator-port | `Integer` | The tcp port on which the orchestrator process is listen (the one defined in the akka remote section)
+
+    argos {
+        orchestrator {
+            enable = true
+            http-hostname = "a.b.c.d"
+            http-port = 8080
+        }
+        gateway {
+            enable = false
+            http-hostname = "a.b.c.d"
+            http-port = 9000
+        }
+    }
+
